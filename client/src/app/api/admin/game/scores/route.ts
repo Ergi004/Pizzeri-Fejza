@@ -1,3 +1,4 @@
+import { withDbErrors } from "@/server/game/apiErrors";
 import {
   requireAdminSession,
   unauthorized,
@@ -10,7 +11,7 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export const GET = async () => {
+export const GET = withDbErrors("GET admin/game/scores", async () => {
   if (!(await requireAdminSession())) {
     return unauthorized();
   }
@@ -32,4 +33,4 @@ export const GET = async () => {
   }));
 
   return NextResponse.json({ scores: adminScores });
-};
+});

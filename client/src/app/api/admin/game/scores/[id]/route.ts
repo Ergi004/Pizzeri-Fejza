@@ -1,3 +1,4 @@
+import { withDbErrors } from "@/server/game/apiErrors";
 import {
   requireAdminSession,
   unauthorized,
@@ -14,7 +15,7 @@ type ScoreRouteProps = {
   }>;
 };
 
-export const DELETE = async (_request: NextRequest, { params }: ScoreRouteProps) => {
+export const DELETE = withDbErrors("DELETE admin/game/scores/[id]", async (_request: NextRequest, { params }: ScoreRouteProps) => {
   if (!(await requireAdminSession())) {
     return unauthorized();
   }
@@ -26,9 +27,9 @@ export const DELETE = async (_request: NextRequest, { params }: ScoreRouteProps)
   }
 
   return NextResponse.json({ ok: true });
-};
+});
 
-export const PATCH = async (request: NextRequest, { params }: ScoreRouteProps) => {
+export const PATCH = withDbErrors("PATCH admin/game/scores/[id]", async (request: NextRequest, { params }: ScoreRouteProps) => {
   if (!(await requireAdminSession())) {
     return unauthorized();
   }
@@ -57,4 +58,4 @@ export const PATCH = async (request: NextRequest, { params }: ScoreRouteProps) =
   }
 
   return NextResponse.json({ ok: true });
-};
+});

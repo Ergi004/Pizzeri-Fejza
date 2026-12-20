@@ -29,7 +29,12 @@ const getDatabaseName = () => process.env.MONGODB_DB || defaultDatabaseName;
 
 const getMongoClient = () => {
   if (!global.pizzeriaFejzaMongoClientPromise) {
-    const connection = new MongoClient(getMongoUri()).connect();
+    const connection = new MongoClient(getMongoUri(), {
+      // Fail fast with a clear error instead of hanging until the serverless
+      // function times out (e.g. when Atlas blocks the IP).
+      serverSelectionTimeoutMS: 8000,
+      maxPoolSize: 10,
+    }).connect();
 
     global.pizzeriaFejzaMongoClientPromise = connection;
     // Do not cache a failed connection, otherwise the game stays broken until

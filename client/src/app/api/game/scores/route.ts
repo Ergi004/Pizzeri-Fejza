@@ -1,3 +1,4 @@
+import { withDbErrors } from "@/server/game/apiErrors";
 import { encryptPhone } from "@/server/game/crypto";
 import {
   publicScore,
@@ -19,7 +20,7 @@ const getIpAddress = (request: NextRequest) =>
   request.headers.get("x-real-ip") ||
   "unknown";
 
-export const POST = async (request: NextRequest) => {
+export const POST = withDbErrors("POST game/scores", async (request: NextRequest) => {
   const settings = await readGameSettings();
 
   if (!settings.gameOnline) {
@@ -109,4 +110,4 @@ export const POST = async (request: NextRequest) => {
     submissionCount,
     updatedExistingScore: Boolean(existingScore),
   });
-};
+});

@@ -1,3 +1,4 @@
+import { withDbErrors } from "@/server/game/apiErrors";
 import {
   requireAdminSession,
   unauthorized,
@@ -8,16 +9,16 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export const GET = async () => {
+export const GET = withDbErrors("GET admin/game/settings", async () => {
   if (!(await requireAdminSession())) {
     return unauthorized();
   }
 
   const settings = await readGameSettings();
   return NextResponse.json({ settings });
-};
+});
 
-export const PATCH = async (request: NextRequest) => {
+export const PATCH = withDbErrors("PATCH admin/game/settings", async (request: NextRequest) => {
   if (!(await requireAdminSession())) {
     return unauthorized();
   }
@@ -43,4 +44,4 @@ export const PATCH = async (request: NextRequest) => {
   await writeGameSettings(nextSettings);
 
   return NextResponse.json({ settings: nextSettings });
-};
+});

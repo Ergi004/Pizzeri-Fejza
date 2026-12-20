@@ -1,4 +1,3 @@
-import { verifyAdminAccount } from "@/server/game/adminAccounts";
 import {
   createAdminSessionValue,
   setAdminSessionCookie,
@@ -16,17 +15,7 @@ export const POST = async (request: NextRequest) => {
   const password =
     body && typeof body.password === "string" ? body.password : "";
 
-  // The owner login from the environment works even without the database.
-  let isValid = verifyAdminEmail(email) && verifyAdminPassword(password);
-
-  if (!isValid) {
-    try {
-      isValid = await verifyAdminAccount(email, password);
-    } catch (error) {
-      console.error("Admin login failed", error);
-      return NextResponse.json({ error: "Login failed." }, { status: 503 });
-    }
-  }
+  const isValid = verifyAdminEmail(email) && verifyAdminPassword(password);
 
   if (!isValid) {
     return NextResponse.json(
