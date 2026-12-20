@@ -552,6 +552,16 @@ export const PizzaGame = ({ locale = defaultLocale }: { locale?: Locale }) => {
 
   const resultScreen = (
     <div className={inlineScreen}>
+      {/* Lets the player open the review pop-up again after "Maybe later". */}
+      <button
+        type="button"
+        onClick={() => setIsReviewOpen(true)}
+        aria-label={t.leaveReview}
+        title={t.leaveReview}
+        className="review-star-button absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] flex h-11 w-11 items-center justify-center rounded-full bg-[#f6c453] text-xl text-[#211713] shadow-lg transition hover:bg-[#ffd76a] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        <FaStar aria-hidden="true" />
+      </button>
       <p className="text-lg font-black text-[#f6c453]">{t.gameOver}</p>
       <p className="mt-2 text-6xl font-black tabular-nums">{game.score}</p>
       <p className="mt-1 font-bold text-white/85">{t.points}</p>
