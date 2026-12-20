@@ -1,0 +1,17 @@
+{
+  "name": "Pizzeria Fejza",
+  "short_name": "Fejza",
+  "description": "Piceri në Bathore, Kamëz me pica dhe sanduiçe të freskëta.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff7ed",
+  "theme_color": "#211713",
+  "icons": [
+    {
+      "src": "/images/pizzeria-fejza-logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}

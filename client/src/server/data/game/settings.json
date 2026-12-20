@@ -1,0 +1,17 @@
+{
+  "gameOnline": true,
+  "maxScore": 6000,
+  "minGameDurationMs": 45000,
+  "maxGameDurationMs": 70000,
+  "suspiciousScorePerSecond": 70,
+  "maxSubmissionsPerPhone": 3,
+  "competitionTitle": "Pizzeria Fejza Pizza Game",
+  "reviewUrl": "https://search.google.com/local/writereview?placeid=ChIJaT0JNRgyUBMREcQIemqvqPA",
+  "prizes": {
+    "first": "Free large pizza",
+    "second": "Free medium pizza",
+    "third": "Free small pizza"
+  },
+  "updatedAt": "2026-06-14T19:10:19.969Z",
+  "lastResetAt": "2026-06-14T19:10:19.969Z"
+}
