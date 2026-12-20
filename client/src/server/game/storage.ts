@@ -1,5 +1,6 @@
 import "server-only";
 import { MongoClient, type Db } from "mongodb";
+import { defaultReviewUrl } from "@/lib/gameReview";
 import type { GameScore, GameSettings, PublicGameScore } from "./types";
 
 type ScoreArchiveDocument = {
@@ -71,8 +72,7 @@ export const defaultGameSettings: GameSettings = {
   suspiciousScorePerSecond: 70,
   maxSubmissionsPerPhone: 3,
   competitionTitle: "Pizzeria Fejza Pizza Game",
-  reviewUrl:
-    "https://search.google.com/local/writereview?placeid=ChIJaT0JNRgyUBMREcQIemqvqPA",
+  reviewUrl: defaultReviewUrl,
   prizes: {
     first: "Free large pizza",
     second: "Free medium pizza",

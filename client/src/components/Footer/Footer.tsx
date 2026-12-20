@@ -10,6 +10,7 @@ import {
   FaWhatsapp 
 } from "react-icons/fa";
 import { defaultLocale, getDictionary, Locale, localizedPath } from "@/lib/i18n";
+import { OpeningHoursText } from "@/components/OpeningHours/OpeningHoursProvider";
 
 type FooterProps = {
   locale?: Locale;
@@ -138,7 +139,9 @@ export const Footer = ({ locale = defaultLocale }: FooterProps) => {
               </div>
               <div className="flex items-center space-x-3">
                 <FaClock className="h-5 w-5 text-[#f6c453]" />
-                <span>{t.contact.hours}</span>
+                <span>
+                  <OpeningHoursText locale={locale} />
+                </span>
               </div>
             </div>
           </div>

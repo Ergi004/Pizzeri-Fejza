@@ -4,6 +4,7 @@ import { Header } from "@/components/Header/Header";
 import { SEO } from "@/components/SEO/SEO";
 import { defaultLocale, getDictionary } from "@/lib/i18n";
 import { absoluteUrl, faqJsonLd, localeAlternates, siteConfig } from "@/lib/seo";
+import { getFaqItems } from "@/server/site/faq";
 import type { Metadata } from "next";
 
 const t = getDictionary(defaultLocale);
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
   },
 };
 
-const page = () => {
+const page = async () => {
   return (
     <>
       <Header locale={defaultLocale} />
@@ -44,7 +45,7 @@ const page = () => {
         <FAQSection locale={defaultLocale} titleAs="h1" />
       </main>
       <Footer locale={defaultLocale} />
-      <SEO jsonLd={[faqJsonLd(t.faq.items)]} />
+      <SEO jsonLd={[faqJsonLd(await getFaqItems(defaultLocale))]} />
     </>
   );
 };

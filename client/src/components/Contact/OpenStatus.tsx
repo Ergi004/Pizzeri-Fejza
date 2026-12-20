@@ -1,38 +1,27 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { isOpenAt } from "@/lib/openingHours";
+import { useOpeningHours } from "@/components/OpeningHours/OpeningHoursProvider";
 
 type OpenStatusProps = {
   openLabel: string;
   closedLabel: string;
 };
 
-// Monday to Saturday, 08:00 - 20:00 at the pizzeria, wherever the visitor is.
-const isOpenNow = () => {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Tirane",
-    weekday: "short",
-    hour: "2-digit",
-    hourCycle: "h23",
-  }).formatToParts(new Date());
-  const read = (type: string) =>
-    parts.find((part) => part.type === type)?.value ?? "";
-  const hour = Number(read("hour"));
-
-  return read("weekday") !== "Sun" && hour >= 8 && hour < 20;
-};
-
 export const OpenStatus = ({ openLabel, closedLabel }: OpenStatusProps) => {
-  // Pages are prerendered, so the time is only known in the browser.
+  const hours = useOpeningHours();
+  // Pages are prerendered, so the time is only known in the browser. The hours
+  // are the pizzeria's, wherever the visitor is.
   const [isOpen, setIsOpen] = useState<boolean | null>(null);
 
   useEffect(() => {
-    const update = () => setIsOpen(isOpenNow());
+    const update = () => setIsOpen(isOpenAt(hours, new Date()));
     update();
     const timer = window.setInterval(update, 30_000);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [hours]);
 
   return (
     <p

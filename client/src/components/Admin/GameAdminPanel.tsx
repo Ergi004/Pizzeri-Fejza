@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Locale, localeTags } from "@/lib/i18n";
 import { AdminLanguageSwitcher, useAdminLocale } from "./AdminLanguage";
+import { OpeningHoursAdmin } from "./OpeningHoursAdmin";
 
 type AdminSettings = {
   gameOnline: boolean;
@@ -356,6 +357,8 @@ export const GameAdminPanel = ({
           </button>
         </div>
       </section>
+
+      <OpeningHoursAdmin locale={locale} t={t} />
 
       <section className="overflow-hidden rounded-lg border border-[#ead7b7] bg-white shadow-sm">
         <div className="border-b border-[#ead7b7] p-5">

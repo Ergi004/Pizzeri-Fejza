@@ -1,16 +1,18 @@
 import { defaultLocale, getDictionary, Locale } from "@/lib/i18n";
+import { getFaqItems } from "@/server/site/faq";
 
 type FAQSectionProps = {
   locale?: Locale;
   titleAs?: "h1" | "h2";
 };
 
-export const FAQSection = ({
+export const FAQSection = async ({
   locale = defaultLocale,
   titleAs = "h2",
 }: FAQSectionProps) => {
   const t = getDictionary(locale);
   const TitleTag = titleAs;
+  const items = await getFaqItems(locale);
 
   return (
     <section className="bg-[#fff7ed] py-24">
@@ -25,7 +27,7 @@ export const FAQSection = ({
         </div>
 
         <div className="divide-y divide-[#211713]/10 rounded-3xl bg-white shadow-sm ring-1 ring-black/5">
-          {t.faq.items.map((item) => (
+          {items.map((item) => (
             <article key={item.question} className="p-6 sm:p-8">
               <h3 className="text-xl font-black text-[#211713]">
                 {item.question}

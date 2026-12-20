@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { LangAttribute } from "@/components/LangAttribute/LangAttribute";
+import { OpeningHoursProvider } from "@/components/OpeningHours/OpeningHoursProvider";
 import { PageLoader } from "@/components/PageLoader/PageLoader";
 import { defaultLocale, localeTags } from "@/lib/i18n";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
+import { getOpeningHours } from "@/server/site/openingHours";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -56,11 +58,17 @@ export const metadata: Metadata = {
 // page changed language and offer (or start) a translation.
 const setLangScript = `(function(){var t=${JSON.stringify(localeTags)};var l=location.pathname.split("/")[1];document.documentElement.lang=Object.prototype.hasOwnProperty.call(t,l)?t[l]:t.${defaultLocale}})()`;
 
-export default function RootLayout({
+// Saving the hours in the admin panel rebuilds the pages right away. This is
+// only a safety net in case the database was unreachable during a build.
+export const revalidate = 3600;
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const openingHours = await getOpeningHours();
+
   return (
     <html lang={localeTags[defaultLocale]} suppressHydrationWarning>
       <head>
@@ -72,7 +80,9 @@ export default function RootLayout({
       <body>
         <PageLoader />
         <LangAttribute />
-        {children}
+        <OpeningHoursProvider hours={openingHours}>
+          {children}
+        </OpeningHoursProvider>
       </body>
     </html>
   );

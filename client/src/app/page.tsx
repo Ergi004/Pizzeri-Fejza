@@ -17,6 +17,7 @@ import {
   siteConfig,
 } from "@/lib/seo";
 import type { Metadata } from "next";
+import { getOpeningHours } from "@/server/site/openingHours";
 
 const t = getDictionary(defaultLocale);
 
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
   },
 };
 
-const page = () => {
+const page = async () => {
   return (
     <main className="min-h-screen bg-[#fff7ed] text-[#211713]">
       <Header />
@@ -60,7 +61,7 @@ const page = () => {
       <LocalSeoSection locale={defaultLocale} />
       <LocationMap locale={defaultLocale} />
       <Footer locale={defaultLocale} />
-      <SEO jsonLd={[restaurantJsonLd(defaultLocale)]} />
+      <SEO jsonLd={[restaurantJsonLd(defaultLocale, await getOpeningHours())]} />
     </main>
   );
 };

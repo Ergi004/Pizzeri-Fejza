@@ -4,6 +4,7 @@ import { Header } from "@/components/Header/Header";
 import { SEO } from "@/components/SEO/SEO";
 import { getDictionary, isLocale, Locale, locales, localizedPath } from "@/lib/i18n";
 import { absoluteUrl, faqJsonLd, siteConfig } from "@/lib/seo";
+import { getFaqItems } from "@/server/site/faq";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -71,7 +72,6 @@ const page = async ({ params }: LocaleFAQPageProps) => {
   }
 
   const activeLocale = locale as Locale;
-  const t = getDictionary(activeLocale);
 
   return (
     <>
@@ -80,7 +80,7 @@ const page = async ({ params }: LocaleFAQPageProps) => {
         <FAQSection locale={activeLocale} titleAs="h1" />
       </main>
       <Footer locale={activeLocale} />
-      <SEO jsonLd={[faqJsonLd(t.faq.items)]} />
+      <SEO jsonLd={[faqJsonLd(await getFaqItems(activeLocale))]} />
     </>
   );
 };

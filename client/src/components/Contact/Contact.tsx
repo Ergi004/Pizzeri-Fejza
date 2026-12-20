@@ -9,6 +9,7 @@ import { LocationMap } from "@/components/LocationMap/LocationMap";
 import { defaultLocale, getDictionary, Locale } from "@/lib/i18n";
 import { OpenStatus } from "./OpenStatus";
 import { QuickChat } from "./QuickChat";
+import { OpeningHoursText } from "@/components/OpeningHours/OpeningHoursProvider";
 
 type ContactProps = {
   locale?: Locale;
@@ -100,7 +101,9 @@ export const Contact = ({ locale = defaultLocale }: ContactProps) => {
       <div className="bg-[#f8ead3] pt-20">
         <LocationMap locale={locale}>
           <p className="text-lg font-bold">{t.nav.address}</p>
-          <p className="mt-1 text-[#5f4b3f]">{t.contact.hours}</p>
+          <p className="mt-1 text-[#5f4b3f]">
+            <OpeningHoursText locale={locale} />
+          </p>
         </LocationMap>
       </div>
     </main>

@@ -1,4 +1,8 @@
 import { getDictionary, Locale, locales, localizedPath } from "@/lib/i18n";
+import {
+  openingHoursSpecification,
+  type OpeningHours,
+} from "./openingHours";
 
 export const siteConfig = {
   name: "Pizzeria Fejza",
@@ -30,7 +34,6 @@ export const siteConfig = {
     "https://www.tiktok.com/@pizzeriafejza",
     "https://wa.me/355686417599",
   ],
-  openingHours: ["Mo-Sa 08:00-20:00"],
   mapsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Piceri%20Fejza%2C%20Rruga%20Gjallica%20Bathore%2C%20Kamez%201054%2C%20Albania",
 };
@@ -46,7 +49,11 @@ export const localeAlternates = (path = "/") =>
     ])
   );
 
-export const restaurantJsonLd = (locale: Locale, path = "/") => ({
+export const restaurantJsonLd = (
+  locale: Locale,
+  openingHours: OpeningHours,
+  path = "/"
+) => ({
   "@context": "https://schema.org",
   "@type": "Restaurant",
   "@id": `${absoluteUrl(localizedPath(locale, path))}#restaurant`,
@@ -76,22 +83,7 @@ export const restaurantJsonLd = (locale: Locale, path = "/") => ({
     latitude: siteConfig.geo.latitude,
     longitude: siteConfig.geo.longitude,
   },
-  openingHours: siteConfig.openingHours,
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-      ],
-      opens: "08:00",
-      closes: "20:00",
-    },
-  ],
+  openingHoursSpecification: openingHoursSpecification(openingHours),
   hasMap: siteConfig.mapsUrl,
   areaServed: [
     "Bathore",

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Locale } from "@/lib/i18n";
 import { AdminLanguageSwitcher, useAdminLocale } from "./AdminLanguage";
@@ -95,6 +96,15 @@ export const AdminLoginForm = ({
       >
         {isLoading ? t.signingIn : t.signIn}
       </button>
+      <p className="mt-5 text-center text-sm text-[#6f5a4d]">
+        {t.noAccount}{" "}
+        <Link
+          href="/admin/register"
+          className="font-black text-[#b91c1c] underline underline-offset-4"
+        >
+          {t.register}
+        </Link>
+      </p>
     </form>
   );
 };

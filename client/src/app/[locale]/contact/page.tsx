@@ -6,6 +6,7 @@ import { getDictionary, isLocale, Locale, locales, localizedPath } from "@/lib/i
 import { absoluteUrl, restaurantJsonLd, siteConfig } from "@/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getOpeningHours } from "@/server/site/openingHours";
 
 type LocaleContactPageProps = {
   params: Promise<{
@@ -77,7 +78,7 @@ const page = async ({ params }: LocaleContactPageProps) => {
       <Header locale={activeLocale} />
       <Contact locale={activeLocale} />
       <Footer locale={activeLocale} />
-      <SEO jsonLd={[restaurantJsonLd(activeLocale, "/contact")]} />
+      <SEO jsonLd={[restaurantJsonLd(activeLocale, await getOpeningHours(), "/contact")]} />
     </>
   );
 };

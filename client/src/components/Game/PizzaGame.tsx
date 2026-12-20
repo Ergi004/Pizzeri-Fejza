@@ -15,6 +15,7 @@ import {
 } from "react-icons/fa";
 import type { ScoreErrorCode } from "@/lib/gameErrors";
 import { defaultSubmitsPerWeek } from "@/lib/gamePlayer";
+import { defaultReviewUrl } from "@/lib/gameReview";
 import { defaultLocale, getDictionary, Locale } from "@/lib/i18n";
 import {
   badItems,
@@ -188,10 +189,11 @@ export const PizzaGame = ({ locale = defaultLocale }: { locale?: Locale }) => {
     }
   }, [phase]);
 
-  const reviewUrl = settings?.reviewUrl || "";
+  // Not tied to the settings request: if it fails, the pop-up still shows.
+  const reviewUrl = settings?.reviewUrl || defaultReviewUrl;
 
   useEffect(() => {
-    if (phase !== "finished" || !reviewUrl || readHasReviewed()) {
+    if (phase !== "finished" || readHasReviewed()) {
       return;
     }
 

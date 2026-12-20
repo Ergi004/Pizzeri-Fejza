@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { getDictionary, Locale, localizedPath } from "@/lib/i18n";
 import { OpenStatus } from "./OpenStatus";
+import { OpeningHoursText } from "@/components/OpeningHours/OpeningHoursProvider";
 
 type Topic = "order" | "where" | "hours" | "delivery";
 
@@ -83,7 +84,9 @@ export const QuickChat = ({ locale }: { locale: Locale }) => {
     ),
     hours: (
       <>
-        <p>{t.contact.hours}</p>
+        <p>
+          <OpeningHoursText locale={locale} />
+        </p>
         <div className="mt-3">
           <OpenStatus
             openLabel={t.contact.openNow}

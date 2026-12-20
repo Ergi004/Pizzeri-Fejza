@@ -175,7 +175,7 @@ export const dictionaries = {
         {
           question: "Cili është orari i Pizzeria Fejza?",
           answer:
-            "Pizzeria Fejza është hapur nga e hëna deri të shtunën, 08:00 - 20:00. Të dielave është e mbyllur.",
+            "Orari i Pizzeria Fejza: {hours}.",
         },
         {
           question: "A ofron Pizzeria Fejza delivery falas?",
@@ -215,7 +215,6 @@ export const dictionaries = {
       facebookText: "Na ndiqni për oferta speciale dhe lajme të fundit.",
       visitPage: "Vizito Faqen",
       visitAddress: "Ose vizitoni ne në adresën tonë:",
-      hours: "E Hënë - E Shtunë: 08:00 - 20:00. E Diel: mbyllur",
     },
     footer: {
       aboutText:
@@ -506,7 +505,7 @@ export const dictionaries = {
         {
           question: "What are the opening hours?",
           answer:
-            "Pizzeria Fejza is open Monday to Saturday, 08:00 - 20:00. It is closed on Sundays.",
+            "Pizzeria Fejza opening hours: {hours}.",
         },
         {
           question: "Does Pizzeria Fejza offer free delivery?",
@@ -545,7 +544,6 @@ export const dictionaries = {
       facebookText: "Follow us for special offers and the latest news.",
       visitPage: "Visit Page",
       visitAddress: "Or visit us at:",
-      hours: "Monday - Saturday: 08:00 - 20:00. Sunday: closed",
     },
     footer: {
       aboutText:
@@ -836,7 +834,7 @@ export const dictionaries = {
         {
           question: "Quali sono gli orari di apertura?",
           answer:
-            "Pizzeria Fejza è aperta dal lunedì al sabato, 08:00 - 20:00. La domenica è chiusa.",
+            "Orari di Pizzeria Fejza: {hours}.",
         },
         {
           question: "Pizzeria Fejza offre delivery gratuito?",
@@ -875,7 +873,6 @@ export const dictionaries = {
       facebookText: "Seguici per offerte speciali e ultime novità.",
       visitPage: "Visita Pagina",
       visitAddress: "Oppure vieni a trovarci a:",
-      hours: "Lunedì - Sabato: 08:00 - 20:00. Domenica: chiuso",
     },
     footer: {
       aboutText:
